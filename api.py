@@ -27,7 +27,7 @@ POINT_DEPART = (44.823, -0.445)
 def initialiser_carte_si_besoin(rayon_cible=3000):
     global G_BASE, NOEUD_DEPART, rayon_actuel
     if G_BASE is None:
-        print(Premier démarrage : Téléchargement initial de la carte ({rayon_cible}m)...)
+        print(f"Premier démarrage : Téléchargement initial de la carte ({rayon_cible}m)...")
         G_BASE = ox.graph_from_point(POINT_DEPART, dist=rayon_cible, network_type='walk')
         NOEUD_DEPART = ox.nearest_nodes(G_BASE, POINT_DEPART[1], POINT_DEPART[0])
         rayon_actuel = rayon_cible

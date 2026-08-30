@@ -1,12 +1,13 @@
-from fastapi import FastAPI
-from fastapi.responses import HTMLResponse
 import osmnx as ox
 import networkx as nx
 import random
 import requests
 import time
-
+from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+
+# --- AJOUT DE CETTE LIGNE DE SÉCURITÉ ---
+ox.settings.overpass_endpoint = "https://z.overpass-api.de/api/interpreter"
 
 app = FastAPI(title="Starva App")
 
